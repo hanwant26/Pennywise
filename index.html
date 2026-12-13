@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="A calm, private place to keep track of everyday spending.">
+  <title>Pennywise — Know where it goes</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Pennywise home"><span class="brand-mark">p</span> pennywise</a>
+    <span class="privacy"><span class="privacy-dot"></span> Your data stays on this device</span>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">A LITTLE MORE CLARITY</p>
+      <h1>Know where<br>it <em>goes.</em></h1>
+      <p class="intro-copy">A simple place to keep an eye on your everyday spending. No accounts, no fuss.</p>
+      <div class="month-control">
+        <button id="prev-month" class="icon-button" aria-label="Previous month">←</button>
+        <label for="month-select" class="sr-only">Choose month</label>
+        <select id="month-select" aria-label="Choose month"></select>
+        <button id="next-month" class="icon-button" aria-label="Next month">→</button>
+      </div>
+    </section>
+
+    <section class="dashboard" aria-label="Monthly spending overview">
+      <div class="summary-card">
+        <div class="summary-heading"><span>OUT THIS MONTH</span><span class="sparkle" aria-hidden="true">✳</span></div>
+        <p class="total" id="month-total">₹0</p>
+        <div class="summary-foot"><span id="entry-count">No entries yet</span><span class="local-tag">● LOCAL ONLY</span></div>
+      </div>
+      <div class="content-grid">
+        <section class="panel add-panel" aria-labelledby="add-heading">
+          <div class="panel-heading"><h2 id="add-heading">Add an expense</h2><span class="step">01 / 02</span></div>
+          <form id="expense-form">
+            <label for="title">What was it for?</label>
+            <input id="title" name="title" maxlength="60" placeholder="e.g. Coffee with a friend" required>
+            <div class="form-row">
+              <div><label for="amount">How much?</label><div class="amount-wrap"><span aria-hidden="true">₹</span><input id="amount" name="amount" type="number" min="0.01" max="99999999" step="0.01" placeholder="0.00" required></div></div>
+              <div><label for="category">Category</label><select id="category" name="category"><option>Food</option><option>Travel</option><option>Home</option><option>Health</option><option>Work</option><option>Fun</option><option>Other</option></select></div>
+            </div>
+            <div class="form-row date-row"><div><label for="date">Date</label><input id="date" name="date" type="date" required></div><div class="button-cell"><button class="submit-button" type="submit">Add expense <span aria-hidden="true">↗</span></button></div></div>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="panel list-panel" aria-labelledby="list-heading">
+          <div class="panel-heading"><h2 id="list-heading">Recent expenses</h2><span class="step">02 / 02</span></div>
+          <div id="expense-list" class="expense-list"></div>
+          <div id="empty-state" class="empty-state"><span class="empty-icon">＋</span><strong>A clean slate.</strong><span>Add your first expense to get started.</span></div>
+        </section>
+      </div>
+      <footer class="dashboard-footer"><span>Small steps add up.</span><button id="clear-data" class="text-button" type="button">Clear all data</button></footer>
+    </section>
+  </main>
+  <div id="confirm-dialog" class="dialog-backdrop" hidden><div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title">Clear all your data?</h2><p>This removes every saved expense from this browser. This can't be undone.</p><div class="dialog-actions"><button id="cancel-clear" class="secondary-button">Keep my data</button><button id="confirm-clear" class="danger-button">Clear everything</button></div></div></div>
+</body>
+</html>
